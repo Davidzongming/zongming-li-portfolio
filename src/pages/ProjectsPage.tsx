@@ -7,7 +7,7 @@ export function ProjectsPage() {
     <section>
       <PageHeader
         title="Projects"
-        description="Projects will be added here."
+        description="Selected software projects."
       />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
