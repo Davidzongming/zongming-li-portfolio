@@ -6,7 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'dist');
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
-for (const file of ['index.html', 'app.js', 'content.js', 'styles.css', 'assets', 'admin.html', 'admin.js', 'admin.css', 'editor.js', 'editor.css']) await cp(path.join(root, file), path.join(out, file), { recursive: true });
+for (const file of ['index.html', 'app.js', 'content.js', 'projects.js', 'styles.css', 'assets', 'admin.html', 'admin.js', 'admin.css', 'editor.js', 'editor.css']) await cp(path.join(root, file), path.join(out, file), { recursive: true });
 const publicProfile = {...profile};
 delete publicProfile.reviewNotes;
 await writeFile(path.join(out,'content.js'),Object.entries({profile:publicProfile,experience,skills}).map(([key,value]) => `export const ${key} = ${JSON.stringify(value,null,2)};\n`).join('\n'));

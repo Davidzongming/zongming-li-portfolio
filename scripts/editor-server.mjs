@@ -8,7 +8,7 @@ import { EditorError, readContent, saveContent } from './editor-store.mjs';
 const defaultRoot = fileURLToPath(new URL('../',import.meta.url));
 const redirects = {'/work':'/#experience','/about':'/#education','/work/belong-careers':'/#experience'};
 const mime = {'.html':'text/html','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.pdf':'application/pdf','.png':'image/png'};
-const exposed = new Set(['/app.js','/content.js','/styles.css','/resume.pdf','/editor.js','/editor.css']);
+const exposed = new Set(['/app.js','/content.js','/projects.js','/styles.css','/resume.pdf','/editor.js','/editor.css']);
 
 export function createEditorServer({root = defaultRoot} = {}) {
   const token = randomBytes(32).toString('hex');

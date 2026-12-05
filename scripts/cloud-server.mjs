@@ -8,7 +8,7 @@ catch (error) { if (error.code !== 'ENOENT') throw error; }
 const { createCloudHandlers, securityHeaders } = await import('../lib/cloud-api.js');
 const { site, manage } = createCloudHandlers();
 const root = fileURLToPath(new URL('../', import.meta.url));
-const exposed = new Set(['/app.js','/content.js','/styles.css','/resume.pdf','/admin.js','/admin.css','/editor.js','/editor.css']);
+const exposed = new Set(['/app.js','/content.js','/projects.js','/styles.css','/resume.pdf','/admin.js','/admin.css','/editor.js','/editor.css']);
 const redirects = {'/work':'/#experience','/about':'/#education','/work/belong-careers':'/#experience'};
 const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.pdf':'application/pdf','.png':'image/png'};
 const port = Number(process.env.CLOUD_PORT || 4187);

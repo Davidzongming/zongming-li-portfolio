@@ -1,4 +1,5 @@
 import { profile as initialProfile, experience as initialExperience, skills as initialSkills } from './content.js';
+import { projects } from './projects.js';
 let profile = initialProfile;
 let experience = initialExperience;
 let skills = initialSkills;
@@ -18,6 +19,7 @@ const githubLabel = () => profile.github.replace(/^https?:\/\//,'').replace(/\/$
 const sections = [
   ['home', 'Home'],
   ['experience', 'Experience'],
+  ['projects', 'Projects'],
   ['education', 'Education'],
   ['skills', 'Skills'],
   ['contact', 'Contact'],
@@ -79,6 +81,20 @@ function experienceSection() {
     </section>`;
 }
 
+function projectsSection() {
+  return `
+    <section id="projects" class="container section experience-section" aria-labelledby="projects-heading" tabindex="-1">
+      <h2 id="projects-heading">Projects</h2>
+      <div class="experience-list" aria-label="Personal projects">${projects.map(item => `
+        <article class="experience-card" id="${escape(item.id)}">
+          <div class="experience-top"><div><h3>${escape(item.title)}</h3></div>${external(item.githubUrl, 'View on GitHub', 'text-link')}</div>
+          <p class="experience-summary">${escape(item.description)}</p>
+          <p class="technology-list"><strong>Tools:</strong> ${escape(item.technologies.join(' · '))}</p>
+        </article>`).join('')}
+      </div>
+    </section>`;
+}
+
 function educationSection() {
   const ed = profile.education;
   return `
@@ -124,7 +140,7 @@ export function getPortfolioContent() {
 export function renderPortfolio(content) {
   ({profile,experience,skills} = structuredClone(content));
   chrome();
-  $('#main').innerHTML = introduction() + experienceSection() + educationSection() + skillsSection() + contactSection();
+  $('#main').innerHTML = introduction() + experienceSection() + projectsSection() + educationSection() + skillsSection() + contactSection();
   document.title = `${profile.name} — Portfolio`;
   $('meta[name="description"]').content = `${profile.name} — education, software engineering experience, data, automation, and contact details in one place.`;
   if (pageReady) { measureHeader(); activeSection = ''; scheduleNavigationUpdate(); }

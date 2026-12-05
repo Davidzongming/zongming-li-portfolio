@@ -1,4 +1,4 @@
-# 2026-12-05 正式源码迁移（已完成，Muse 条目待添加）
+# 2026-12-05 正式源码迁移与 Muse Clicker 条目（已上线并验活）
 
 - 正式源码目录：`/Users/david/Desktop/Project/zongming-li-portfolio`。从 CS470/Project/portfolio 完整复制并逐文件核对 79 个源文件；CS470 原目录保留作只读回退参考。
 - 原 React 目录整目录保留在 `/Users/david/Desktop/Project/zongming-li-portfolio-react-backup-20261205`，包括依赖、构建和 `.git`；未删除。正式目录保留原 Git 历史，原 HEAD 为 c388c75c26624bd1e907a9dc18becf59f5cfd594。
@@ -13,6 +13,15 @@
 - 迁移发布已完成：生产部署 dpl_AAeB2N3ngTHHfGYgxGdtAN9nwJ9s（READY），从新正式目录生成41个白名单文件，只上传公开运行文件，不含环境文件/内部文档/备份。候选版本使用生产环境配置，验证首页、API、后台后才 promote。
 - 正式域验活：主页/API/admin/app.js/styles.css/resume.pdf 全部200；除 JSON key 顺序比较方式外，页面、脚本、样式、PDF 逐字节匹配迁移前快照；API 完整对象一致、revision11。浏览器显示 Eagle International、Expected May 2028，首页控制台无错误，后台登录表单可见，未输入任何凭据。
 - 本地迁移验证：22个JavaScript文件语法检查、3项editor测试、10项mock cloud测试、3项内存PGlite测试、静态构建全部通过。
+
+
+- Muse Clicker 已上线：最终生产部署 `dpl_Ccx9LkidSh6Nv9qiR5ehMwhF71wo`（READY，Node24.x/iad1，构建约10.6秒），主站 `https://zongmingli.com/#projects`。发布42个白名单文件；3个新上传文件为 app.js、projects.js、scripts/build.mjs，其余复用迁移版本。API/lib/admin/编辑器UI/样式/原内容/PDF均未改。
+- 项目数据逐字段等于原 Git 提交 c388c75 的 src/data/projects.ts。projects.js 为独立源码数据，不属于云端可编辑内容对象，/admin 不写此条目；保持数据库 schema、内容和 revision11 完全不变。
+- 新增 Projects 锚点与导航，位于 Experience 与 Education 之间，复用现有 experience-card 样式。构建和三种本地服务均显式允许公开 projects.js；不扩大其他文件访问范围。
+- 隔离预览使用构建产物和已保存的公开 revision11 快照，没有加载环境文件或 Supabase 客户端。实际浏览器请求GET/api/site一次，新条目保持存在；五个原区块HTML哈希完全相同，项目锚点滚动和GitHub链接通过。测试服务已停止。
+- 最终正式域：首页/API/admin/app.js/projects.js/styles.css/resume.pdf全部200；API完整对象与基线一致，revision11；首页原五个区块HTML逐项哈希一致，新增Muse条目恰好1项，原技术栈/文案/链接正确，移动宽度卡片和导航可用，浏览器控制台0错误。后台仅查看登录表单，不曾输入凭据，也未做真实线上登录或保存测试。
+- 新部署近15分钟 error/fatal日志扫描无匹配记录；无drain或新增持续监控。仅陈述本轮检查结果，不承诺持续监控。临时的autoAssignCustomDomains=false已恢复true；未改域名、DNS、生产环境变量、Supabase Auth或内容。
+- 原CS470源79个文件最终再次核对均未变；原React整目录和原HEAD仍在备份路径；本目录保留原Git历史。迁移本地提交ad96d57；Muse条目及最终记录另存本地提交，不push。
 
 ---
 

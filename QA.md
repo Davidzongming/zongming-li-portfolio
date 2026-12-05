@@ -111,3 +111,15 @@ Host-header testing uses Node's HTTP client because fetch normalizes/overrides t
 
 Responsive viewport checks do not replace physical-device or cross-browser testing.
 
+
+
+## 2026-12-05 正式源码迁移与 Muse Clicker 发布验收
+
+- 正式源码 `/Users/david/Desktop/Project/zongming-li-portfolio`；React 整目录备份在同级 `zongming-li-portfolio-react-backup-20261205`。原 CS470 源 79 文件最终 SHA-256 全部未变。
+- 生产原基线 `dpl_FF5kvzsiwnyTiCdcKk4P4dV9TpfE` → 迁移 `dpl_AAeB2N3ngTHHfGYgxGdtAN9nwJ9s` → Muse条目 `dpl_Ccx9LkidSh6Nv9qiR5ehMwhF71wo`。均使用原 Vercel 项目与生产配置，候选版检查后 promote；不删除前一部署，不改DNS，不push。
+- 迁移前/后首页、API、管理页及样式/PDF校验通过。最终云端API完整对象、revision11、Eagle International、Expected May2028不变；五个原页面区块HTML哈希一致，新增Muse条目一项。
+- 项目条目、描述、技术栈、GitHub URL逐字段等于原Git c388c75项目数据。构建模块实际200，桌面和移动宽度浏览器显示正常，Projects导航锚点生效，控制台无错误。
+- 本地：23文件语法检查；editor 3/3、mock cloud 10/10、内存PGlite 3/3（迁移阶段，后续无DB代码改动）；构建通过。隔离只读预览中快照API读取1次，原内容重渲染后Muse仍在；测试服务已关闭。
+- 线上只读：admin仅验登录页，未输入凭据；没有写Supabase内容、跑线上seed/migrations/恢复、触发signup或负例写入。没有运行旧check:cloud-live。
+- 最终线上GET：首页、/api/site、/admin、/app.js、/projects.js、/styles.css、/resume.pdf全部200；后备快照是revision11，PDF保留线上现用字节。新部署近15分钟error/fatal扫描无匹配记录，无drain；未配置新的持续监控。
+- 完整证据：`/Users/david/Desktop/CS470/Project/tmp/portfolio-migration-20261205`；重点baseline.json、migration-copy-verified.json、resume-preservation.json、migration-live-checks.json、migration-browser-checks.json、muse-local-checks.json、muse-candidate-checks.json、final-live-checks.json、final-verification-summary.json。

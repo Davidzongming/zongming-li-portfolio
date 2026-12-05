@@ -1,3 +1,5 @@
+> Muse Clicker 已上线于 [Projects](https://zongmingli.com/#projects)。项目条目由 `projects.js` 管理，复用现有单页卡片；与 Supabase 的 profile/experience/skills 内容分开，不改变 /admin 的云端编辑或 revision。
+
 > 正式源码已于 2026-12-05 迁入 `/Users/david/Desktop/Project/zongming-li-portfolio`。使用本目录开发与构建；原 CS470 目录仅作回退参考。Vercel 继续沿用现有项目和域名，以文件/API方式从本目录发布。云端内容不写回或重置；当前本地后备快照来自 revision 11。迁移细节、原 React 备份和发布边界见 HANDOFF.md。
 
 # Zongming Li — portfolio V8

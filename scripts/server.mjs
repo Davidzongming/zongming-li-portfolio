@@ -13,7 +13,7 @@ const server = http.createServer(async (req, res) => {
     if (redirects[pathname]) { res.writeHead(302, {Location: redirects[pathname]}); res.end(); return; }
     let filename;
     if (pathname === '/') filename = path.join(root, 'index.html');
-    else if (['/app.js', '/content.js', '/styles.css', '/resume.pdf'].includes(pathname) || pathname.startsWith('/assets/')) filename = path.resolve(root, '.' + pathname);
+    else if (['/app.js', '/content.js', '/projects.js', '/styles.css', '/resume.pdf'].includes(pathname) || pathname.startsWith('/assets/')) filename = path.resolve(root, '.' + pathname);
     if (!filename || !filename.startsWith(root) || !(await stat(filename)).isFile()) {
       res.writeHead(404, { 'Content-Type': 'text/plain' });
       res.end('Not found');
