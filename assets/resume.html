@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#243337">
+  <title>Resume</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#e8ecec;color:#202c31;font:17px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif}header{background:#243337;color:#f2f7f8;padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}header a{color:#c5e0e9;text-underline-offset:4px}h1{font-size:21px;margin:0;font-weight:600}nav{display:flex;gap:25px;flex-wrap:wrap;font-size:16px}main{padding:24px 18px 40px;max-width:1050px;margin:auto}.status{margin:0 0 18px;color:#4c606a}.page{position:relative;background:white;box-shadow:0 4px 20px #26383d16;margin:0 auto 24px;max-width:100%;overflow:hidden}canvas{display:block;width:100%;height:auto}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}a:focus-visible{outline:3px solid #83b7c9;outline-offset:5px}@media(max-width:600px){header{padding:17px 18px}h1{font-size:20px}nav{font-size:16px;gap:20px}main{padding:18px 8px}.status{padding-inline:10px;font-size:15px}}
+  </style>
+</head>
+<body>
+  <header><h1 id="title">Resume</h1><nav aria-label="Resume navigation"><a href="/">Back to website</a><a id="original" hidden target="_blank" rel="noopener noreferrer" aria-label="Open original PDF (opens in a new tab)">Open original PDF ↗</a></nav></header>
+  <main><p id="status" class="status" role="status" aria-live="polite">Loading resume…</p><div id="pages" aria-label="Resume document"></div></main>
+  <noscript><p>Please enable JavaScript to view the resume.</p></noscript>
+  <script type="module" src="/assets/resume-reader.js"></script>
+</body>
+</html>

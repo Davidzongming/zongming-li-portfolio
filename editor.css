@@ -1,0 +1,38 @@
+#editor-toolbar { position:fixed; inset:auto 18px 16px; z-index:100; display:flex; align-items:center; justify-content:space-between; gap:14px 24px; padding:14px 18px; border:1px solid #91aab5; border-radius:10px; background:#f8fbfc; color:#213f4c; box-shadow:0 4px 24px #1c344c22; font:15px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+.editor-bar-info { display:flex; flex-direction:column; gap:3px; }
+.editor-bar-info strong { font-size:16px; }
+#editor-status { font-size:13px; }
+.editor-bar-actions, .editor-dialog-actions { display:flex; flex-wrap:wrap; gap:8px; }
+#editor-toolbar button, [data-editor-control], #editor-links-dialog button, #editor-exit-dialog button { font:14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; color:#214e65; background:#e7f0f4; border:1px solid #9bb3bf; border-radius:5px; padding:8px 12px; cursor:pointer; min-height:38px; }
+#editor-toolbar button:hover, [data-editor-control]:hover { background:#d9e9ef; }
+#editor-toolbar #editor-save, #editor-toolbar #editor-start { background:#2d6077; color:white; border-color:#2d6077; }
+#editor-toolbar button:disabled { opacity:.45; cursor:default; }
+#editor-toolbar.editor-error { border-color:#aa5149; background:#fff7f4; color:#8b332e; }
+body { padding-bottom:calc(var(--editor-bar-height,120px) + 30px); }
+html { scroll-padding-bottom:calc(var(--editor-bar-height,120px) + 20px); }
+body.editor-mode [data-edit] { outline:1px dashed #779eaf; outline-offset:4px; cursor:text; min-width:2ch; min-height:1em; white-space:pre-wrap; }
+body.editor-mode [data-edit]:empty::before { content:'点击输入…'; opacity:.55; }
+body.editor-mode [data-edit]:focus { outline:2px solid #236d90; background:#d8edf455; }
+body.editor-mode .home-intro [data-edit]:focus { background:#739cac33; outline-color:#cae6f3; }
+body.editor-mode [data-edit-link] { outline:1px dashed #779eaf; outline-offset:4px; cursor:pointer; }
+body.editor-mode [data-empty] { display:block; }
+.editor-item-remove { margin-left:12px; font-size:12px!important; padding:2px 7px!important; min-height:28px!important; vertical-align:middle; }
+.editor-add-item { margin-top:6px; margin-bottom:14px; }
+.editor-card-actions { display:flex; justify-content:flex-end; margin-bottom:16px; }
+.editor-card-actions button { color:#8d4037; background:#fcf1ed; border-color:#d3b5ac; }
+.editor-add-experience { margin-block:2px 25px; }
+#editor-links-dialog, #editor-exit-dialog { width:min(510px,calc(100% - 32px)); max-height:90dvh; overflow:auto; padding:27px; color:#23333d; background:#fff; border:1px solid #a4b6bd; border-radius:12px; box-shadow:0 12px 55px #15273344; font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+dialog::backdrop { background:#15252b66; }
+#editor-history-dialog { width:min(600px,calc(100% - 32px)); max-height:85dvh; overflow:auto; padding:26px; color:#23333d; background:#fff; border:1px solid #a4b6bd; border-radius:12px; font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+#editor-history-dialog h2 { font-size:24px; }
+#editor-history-close { padding:8px 14px; font:inherit; cursor:pointer; }
+#editor-confirm-dialog { width:min(470px,calc(100% - 32px)); max-height:85dvh; overflow:auto; padding:26px; color:#23333d; background:#fff; border:1px solid #a4b6bd; border-radius:12px; font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif; }
+#editor-confirm-dialog h2 { font-size:24px; }
+#editor-confirm-dialog button { padding:8px 14px; font:inherit; cursor:pointer; }
+#editor-links-dialog h2, #editor-exit-dialog h2 { font-size:23px; margin:0 0 20px; }
+#editor-links-dialog label { display:block; margin-bottom:15px; font-size:15px; }
+#editor-links-dialog input { width:100%; padding:10px 11px; margin-top:5px; border:1px solid #a7b7c0; border-radius:4px; color:#23333d; background:white; font:inherit; font-size:16px; line-height:1.5; }
+.editor-dialog-actions { margin-top:23px; justify-content:flex-end; }
+#editor-exit-dialog p { color:#52616b; }
+@media(max-width:800px) { #editor-toolbar { flex-direction:column; align-items:stretch; inset:auto 10px 10px; padding:12px; gap:10px; } #editor-status { font-size:12px; } }
+@media(max-width:420px) { #editor-toolbar button { font-size:13px; padding:7px 9px; } .editor-bar-actions { gap:6px; } }

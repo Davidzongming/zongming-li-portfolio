@@ -1,25 +1,30 @@
 {
-  "name": "zongming-li-portfolio",
+  "name": "zongmingli-portfolio",
+  "version": "8.0.0",
   "private": true,
-  "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "dev": "node scripts/server.mjs",
+    "start": "node scripts/server.mjs",
+    "edit": "node scripts/editor-server.mjs",
+    "test:editor": "node --test scripts/editor.test.mjs",
+    "compare": "node scripts/compare.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build.mjs",
+    "dev:cloud": "node scripts/cloud-server.mjs",
+    "test:cloud": "node --test scripts/cloud.test.mjs",
+    "cloud:seed": "node scripts/cloud-seed.mjs",
+    "content:import": "node scripts/import-content.mjs",
+    "test:database": "node --test scripts/database.test.mjs",
+    "check:cloud-live": "node scripts/cloud-smoke.mjs"
   },
   "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-router-dom": "^7.18.2"
+    "@supabase/supabase-js": "2.118.0"
+  },
+  "engines": {
+    "node": "24.x"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.3",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^6.0.5",
-    "tailwindcss": "^4.3.3",
-    "typescript": "^7.0.2",
-    "vite": "^8.2.1"
+    "@electric-sql/pglite": "^0.5.13"
   }
 }

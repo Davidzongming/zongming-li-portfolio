@@ -1,0 +1,9 @@
+.env*
+!.env.example
+.editor-backups/
+.content-*.tmp
+node_modules/
+v*-snapshot.sha256.json
+scripts/*.test.mjs
+supabase/
+*.command

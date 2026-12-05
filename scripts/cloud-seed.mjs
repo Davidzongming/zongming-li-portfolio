@@ -1,0 +1,11 @@
+import { writeFile, mkdir } from 'node:fs/promises';
+import { profile, experience, skills } from '../content.js';
+import { validateContent } from '../lib/content-validation.js';
+const current = { profile, experience, skills };
+const content = validateContent(current, current);
+delete content.profile.reviewNotes;
+const value = JSON.stringify(content).replaceAll("'", "''");
+const sql = `-- Initial import only. Rerunning never overwrites saved online content.\nBEGIN;\nDO $$\nDECLARE administrator uuid;\nBEGIN\n  SELECT id INTO administrator FROM auth.users WHERE lower(email) = 'lzm041201@gmail.com' AND email_confirmed_at IS NOT NULL;\n  IF administrator IS NULL THEN RAISE EXCEPTION 'Create and confirm the administrator user first'; END IF;\n  IF EXISTS(SELECT 1 FROM portfolio_private.admin WHERE user_id <> administrator) THEN RAISE EXCEPTION 'Administrator already configured; refusing replacement'; END IF;\n  INSERT INTO portfolio_private.admin(singleton,user_id,email) VALUES(true,administrator,'lzm041201@gmail.com') ON CONFLICT(singleton) DO NOTHING;\nEND;\n$$;\nINSERT INTO portfolio_private.content(singleton,data) VALUES(true,'${value}'::jsonb) ON CONFLICT(singleton) DO NOTHING;\nCOMMIT;\n`;
+await mkdir(new URL('../supabase/', import.meta.url), { recursive: true });
+await writeFile(new URL('../supabase/seed.sql', import.meta.url), sql);
+console.log('Generated supabase/seed.sql from current content.js. Nothing uploaded.');

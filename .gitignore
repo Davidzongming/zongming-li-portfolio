@@ -1,4 +1,8 @@
-node_modules
-dist
+dist/
 .DS_Store
-*.local
+.editor-backups/
+node_modules/
+.env*
+!.env.example
+.vercel/
+.content-*.tmp

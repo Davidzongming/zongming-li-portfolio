@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="portfolio-mode" content="cloud" />
+    <meta name="description" content="Zongming Li website administration" />
+    <title>网站管理 · Zongming Li</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/admin.css" />
+    <script type="module" src="/admin.js"></script>
+  </head>
+  <body>
+    <section id="admin-auth" class="admin-auth" aria-labelledby="admin-title">
+      <a href="/" class="text-link">← 返回网站</a>
+      <h1 id="admin-title">网站管理</h1>
+      <p id="admin-description">仅限管理员登录。</p>
+      <p id="admin-status" role="status" aria-live="polite">正在检查登录状态…</p>
+      <form id="admin-login" hidden>
+        <label>邮箱<input name="email" type="email" autocomplete="username" value="lzm041201@gmail.com" required maxlength="254" /></label>
+        <label>密码<input name="password" type="password" autocomplete="current-password" required maxlength="128" /></label>
+        <button type="submit">登录</button>
+        <button type="button" id="admin-recover" class="admin-secondary">忘记密码</button>
+      </form>
+      <form id="admin-password" hidden>
+        <label>新密码<input name="password" type="password" autocomplete="new-password" required minlength="12" maxlength="128" /></label>
+        <label>再次输入新密码<input name="confirm" type="password" autocomplete="new-password" required minlength="12" maxlength="128" /></label>
+        <button type="submit">保存新密码</button>
+      </form>
+    </section>
+    <div id="admin-site" hidden>
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header id="header" class="site-header"></header>
+      <main id="main" tabindex="-1"></main>
+      <footer id="footer" class="site-footer"></footer>
+      <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    </div>
+    <noscript>请启用 JavaScript 以登录网站管理。</noscript>
+  </body>
+</html>

@@ -2,15 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="The personal portfolio of Zongming Li."
-    />
-    <title>Zongming Li | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f1f3f2" />
+    <meta name="description" content="Personal portfolio: education, software engineering experience, data, and automation." />
+    <title>Personal portfolio</title>
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header id="header" class="site-header"></header>
+    <main id="main" tabindex="-1"></main>
+    <footer id="footer" class="site-footer"></footer>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <noscript><p class="noscript">Please enable JavaScript to explore this portfolio.</p></noscript>
   </body>
 </html>

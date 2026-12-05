@@ -1,0 +1,11 @@
+.admin-auth { width:min(450px,calc(100% - 40px)); margin:clamp(32px,10vh,100px) auto; padding:30px; border:1px solid #c7d2d5; border-radius:12px; background:#fff; color:#26363e; }
+.admin-auth h1 { font-size:32px; line-height:1.25; margin:27px 0 10px; }
+.admin-auth p { line-height:1.6; margin-bottom:18px; }
+.admin-auth label { display:block; margin:18px 0; font-size:15px; }
+.admin-auth input { width:100%; margin-top:6px; border:1px solid #91a6af; border-radius:5px; padding:11px; font:inherit; font-size:16px; background:white; color:#26363e; }
+.admin-auth button { border:1px solid #2d6077; border-radius:5px; padding:10px 15px; font:inherit; background:#2d6077; color:white; cursor:pointer; margin:3px 6px 3px 0; }
+.admin-auth button.admin-secondary { background:white; color:#2d6077; }
+.admin-auth button:disabled { opacity:.5; cursor:default; }
+#admin-status[data-error="true"] { color:#993e32; }
+[hidden] { display:none!important; }
+@media(max-width:420px) { .admin-auth { padding:22px; } }
