@@ -5,7 +5,7 @@ export const projects = [
     id: 'muse-clicker',
     title: 'Muse Clicker',
     description:
-      'Built a configurable macOS menu bar utility that automatically approves matched permission prompts so AI agents can keep working. It handles accessible prompts in covered windows and across macOS Spaces, supports dry-run previews, and records decisions in a local log. Muse was the first tested use case.',
+      'Muse Clicker 0.7.0 is a macOS menu bar utility that uses local Accessibility to scan only the Muse main chat and its approvals sidebar. It matches each pending card separately, requires two stable observations, and re-reads the card before sending a click. In its first live test after going into service on December 6, 2026, it automatically handled two ordinary approval cards from separate sources and logged each click and the disappearance of each card.',
     technologies: ['Swift', 'AppKit', 'macOS Accessibility API', 'Vision OCR', 'ScreenCaptureKit', 'Core Graphics'],
     githubUrl: 'https://github.com/Davidzongming/muse-clicker',
   },
